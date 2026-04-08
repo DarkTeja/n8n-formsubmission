@@ -1,0 +1,491 @@
+{
+  "name": "formsubmission",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "scholar ship",
+        "formDescription": "scholarship Eligibility",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "first name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "last name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "marks",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "mobile number",
+              "fieldType": "number"
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        0,
+        48
+      ],
+      "id": "4cf5d166-7b58-4610-86cd-f004b910bd4e",
+      "name": "On form submission",
+      "webhookId": "f999cfb9-bba0-4059-a9c9-f5caacaec88c"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "779891d8-a336-4cc9-9c4b-ed331b1afbaf",
+              "name": "Full Name",
+              "value": "={{ $json['first name'] }}{{ $json['last name'] }}",
+              "type": "string"
+            },
+            {
+              "id": "c2248cdb-96d0-457e-8a8f-b5a753a4d2ef",
+              "name": "mobile number",
+              "value": "=+91 {{ $json['mobile number'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        48
+      ],
+      "id": "d2058074-03d1-4541-bdf8-a8318322f144",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('On form submission').item.json.email }}",
+        "subject": "SCHOLAR SHIP ELIGIBILITY",
+        "message": "=HIIII, {{ $json['Full Name'] }}\nCONGRULATIONS YOU ARE ELIGIBLE FOR SCHOLAR SHIP ELIGIBILITY YOUR MARKS ARE {{ $('On form submission').item.json.marks }} AND YOUR MOBILE NUMBER {{ $('On form submission').item.json['mobile number'] }} WE WILL CONTACT SOON TO THIS NUMBER.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        672,
+        -144
+      ],
+      "id": "fd1b14c6-bc6a-4275-abdc-cdc873694858",
+      "name": "Send a message",
+      "webhookId": "613c1811-f779-42f6-9ac0-4564d5767192",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "9W3zueuE0PyqmbX2",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1W-VXC_LTYbME4wq_xes3MOidY6f30v7XFGD4Wm7kB-k",
+          "mode": "list",
+          "cachedResultName": "scholarship",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1W-VXC_LTYbME4wq_xes3MOidY6f30v7XFGD4Wm7kB-k/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1W-VXC_LTYbME4wq_xes3MOidY6f30v7XFGD4Wm7kB-k/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $('Edit Fields').item.json['Full Name'] }}",
+            "email": "={{ $('On form submission').item.json.email }}",
+            "marks": "={{ $('On form submission').item.json.marks }}",
+            "mobile": "={{ $('On form submission').item.json['mobile number'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "marks",
+              "displayName": "marks",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "mobile",
+              "displayName": "mobile",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        896,
+        -144
+      ],
+      "id": "9d64e9b8-e4c3-4db4-a348-c1f0187652d9",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ayF40zG8MeCbxXv1",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('On form submission').item.json.email }}",
+        "subject": "scholar ship eligibility",
+        "message": "=hiii, {{ $('Edit Fields').item.json['Full Name'] }} you are not eligible for scholar ship",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        896,
+        240
+      ],
+      "id": "fd205698-5237-47e9-a981-26ba65d159af",
+      "name": "Send a message1",
+      "webhookId": "13276e02-2610-4b53-87dc-afb4a4a35987",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "9W3zueuE0PyqmbX2",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "acb3e3df-4e26-4c60-a09f-cd2ce2a35778",
+              "leftValue": "={{ $('On form submission').item.json.marks }}",
+              "rightValue": 85,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        448,
+        48
+      ],
+      "id": "66f108f9-342c-4094-a6f9-4d4677db079a",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "e8062bfb-6dbd-4ed8-ae77-17c32aa6b07e",
+              "leftValue": "={{ $('On form submission').item.json.marks }}",
+              "rightValue": 80,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            },
+            {
+              "id": "9d85ccc4-5012-4139-8188-086e8e32f8af",
+              "leftValue": "={{ $('On form submission').item.json.marks }}",
+              "rightValue": 84,
+              "operator": {
+                "type": "number",
+                "operation": "lte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        672,
+        144
+      ],
+      "id": "e011019b-0cea-4835-8853-127d9766bf57",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('On form submission').item.json.email }}",
+        "subject": "SCHOLAR SHIP",
+        "message": "=HIII, {{ $('Edit Fields').item.json['Full Name'] }}, YOU ARE IN WAITED LIST.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        896,
+        48
+      ],
+      "id": "5e014694-8694-4fb0-8c36-2d01cbaa7f6b",
+      "name": "Send a message2",
+      "webhookId": "82f2cf8e-9f97-44cb-b4fb-dec47be7e346",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "9W3zueuE0PyqmbX2",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1W-VXC_LTYbME4wq_xes3MOidY6f30v7XFGD4Wm7kB-k",
+          "mode": "list",
+          "cachedResultName": "scholarship",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1W-VXC_LTYbME4wq_xes3MOidY6f30v7XFGD4Wm7kB-k/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1917306178,
+          "mode": "list",
+          "cachedResultName": "Sheet2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1W-VXC_LTYbME4wq_xes3MOidY6f30v7XFGD4Wm7kB-k/edit#gid=1917306178"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "email": "={{ $('On form submission').item.json.email }}",
+            "Name": "={{ $('Edit Fields').item.json['Full Name'] }}",
+            "mobile": "={{ $('On form submission').item.json['mobile number'] }}",
+            "marks": "={{ $('On form submission').item.json.marks }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "marks",
+              "displayName": "marks",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "mobile",
+              "displayName": "mobile",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1120,
+        48
+      ],
+      "id": "d0f8cb4e-5e78-4624-b699-2289c1c01fd3",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ayF40zG8MeCbxXv1",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message2": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8ea89ea7-a05b-44ca-b1b4-70f350d58a91",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b114fe471b6b0c50ef1c42f2270e8bcad284ef87c8166ec5fbeb4219cda4ec3a"
+  },
+  "id": "m70il9cCx0Z4e8mv",
+  "tags": []
+}
